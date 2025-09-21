@@ -1,0 +1,44 @@
+flowchart LR
+subgraph "Client Application"
+ApplicationCode[Application Code] --> SentrySDK[Sentry SDK]
+end
+
+    subgraph "Sentry Platform"
+        APIGateway[API Gateway]
+        EventProcessor[Event Processor]
+        DataStore[Data Store]
+        IssueTracker[Issue Tracker]
+        AlertManager[Alert Manager]
+    end
+
+    subgraph "Developer Tools"
+        WebDashboard[Web Dashboard]
+        IssueAnalytics[Issue Analytics]
+        PerformanceMonitor[Performance Monitor]
+        ReleaseTracking[Release Tracking]
+    end
+
+    subgraph "Integration Layer"
+        SlackIntegration[Slack Integration]
+        EmailService[Email Service]
+        MSTeamsIntegration[MS Teams Integration]
+        WebhookService[Webhook Service]
+    end
+
+    SentrySDK -->|Send Events| APIGateway
+    APIGateway --> EventProcessor
+    EventProcessor --> DataStore
+    EventProcessor --> IssueTracker
+    IssueTracker --> AlertManager
+
+    DataStore --> WebDashboard
+    AlertManager --> WebDashboard
+
+    WebDashboard --> IssueAnalytics
+    WebDashboard --> PerformanceMonitor
+    WebDashboard --> ReleaseTracking
+
+    AlertManager --> SlackIntegration
+    AlertManager --> EmailService
+    AlertManager --> MSTeamsIntegration
+    AlertManager --> WebhookService
